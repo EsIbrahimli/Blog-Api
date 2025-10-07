@@ -179,7 +179,7 @@ addBtn.addEventListener('click', async () => {
 
     // console.log(newPost);
 
-    // await addNewPost(newPost);
+    await addNewPost(newPost);
     await renderPosts();
 
 
