@@ -1,6 +1,7 @@
 
 const addBtn = document.querySelector('.add-post-btn');
 const postContainer = document.querySelector('.post-container');
+const saveChangesBtn = document.querySelector('#save-changes-btn');
 
 
 async function getPosts() {
@@ -24,7 +25,7 @@ async function getPosts() {
 
 }
 
-// getPosts();
+// console.log(getPosts());
 
 
 async function getPostByID(id) {
@@ -112,7 +113,7 @@ async function updatePostByID(id, updatedPost) {
             },
             body: JSON.stringify(updatedPost)
         }
-        
+
         const response = await fetch(url, options);
         const data = await response.json();
         // console.log(data);
@@ -123,13 +124,8 @@ async function updatePostByID(id, updatedPost) {
     }
 }
 
-
-// const updatedPost = {
-//     title: 'New Post added',
-//     body: 'Lorem Ipsum updated'
-// }
-
-// updatePostByID(5, updatedPost);
+const localId = localStorage.getItem('postId');
+console.log(JSON.parse(localId));
 
 async function renderPosts() {
     const posts = await getPosts();
@@ -150,14 +146,13 @@ renderPosts();
 
 
 
-const saveChangesBtn = document.querySelector('#save-changes-btn');
-
 const blogModal = new bootstrap.Modal('#blogModal', {
     keyboard: false
 })
 
 const postTitleUpt = document.querySelector('#post-title-upt');
 const postBodyUpt = document.querySelector('#post-body-upt');
+
 
 async function choosePost(id, method) {
     const post = await getPostByID(id);
@@ -167,11 +162,13 @@ async function choosePost(id, method) {
     } else if (method === 'edit') {
         postTitleUpt.value = post.title;
         postBodyUpt.value = post.body;
+        localStorage.setItem('postId', JSON.stringify(id));
         blogModal.show();
-        renderPosts();
     }
 }
 
+
+//EVENTS
 addBtn.addEventListener('click', async () => {
     const postTitleInput = document.querySelector('#post-title');
     const postBodyTextarea = document.querySelector('#post-body');
@@ -180,9 +177,9 @@ addBtn.addEventListener('click', async () => {
         body: postBodyTextarea.value
     }
 
-    console.log(newPost);
+    // console.log(newPost);
 
-    await addNewPost(newPost);
+    // await addNewPost(newPost);
     await renderPosts();
 
 
@@ -192,17 +189,18 @@ addBtn.addEventListener('click', async () => {
 
 
 saveChangesBtn.addEventListener('click', async () => {
-    const id = localStorage.getItem('postId');
+    const localId = JSON.parse(localStorage.getItem('postId'));
 
-   const updatedPost = {
-       title: postTitleUpt.value,
-       body: postBodyUpt.value
-   }
 
-   await updatePostByID(id, updatedPost);
-   await renderPosts();
+    const updatedPost = {
+        title: postTitleUpt.value,
+        body: postBodyUpt.value
+    }
 
-   postTitleUpt.value = '';
+    await updatePostByID(localId, updatedPost);
+    await renderPosts();
+
+    postTitleUpt.value = '';
     postBodyUpt.value = '';
     blogModal.hide();
 })
