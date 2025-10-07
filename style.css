@@ -1,0 +1,48 @@
+body{
+    margin:0;
+    padding:10px;
+    box-sizing: border-box;
+}
+
+.add-post-form{
+    border:1px solid grey;
+    padding:20px;
+    display: flex;
+    flex-direction: column;
+    margin-bottom:20px
+}
+
+
+#post-title{
+    padding:10px;
+}
+
+#post-body{
+    padding:10px
+}
+
+.add-post-btn{
+    width:100px;
+    padding:7px 10px;
+    background-color: green;
+    color:white;
+    border:none;
+}
+
+
+.post{
+    padding:20px;
+    border:1px solid grey;
+}
+
+
+.post-title{
+    margin:0;
+}
+
+.post-btn-delete{
+    background-color: red;
+    border:none;
+    color: white;
+    padding: 7px 10px;
+}
